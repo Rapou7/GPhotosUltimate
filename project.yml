@@ -1,0 +1,29 @@
+name: GPhotosUltimate
+options:
+  bundleIdPrefix: com.gphotosultimate
+  deploymentTarget:
+    iOS: 16.0
+targets:
+  GPhotosUltimate:
+    type: application
+    platform: iOS
+    sources:
+      - App.swift
+      - ContentView.swift
+      - AppState.swift
+      - PhotoLibraryManager.swift
+      - Info.plist
+      - PrivacyInfo.xcprivacy
+      - Muxer
+      - Upload
+      - Views
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        PRODUCT_BUNDLE_IDENTIFIER: com.gphotosultimate.app
+        DEVELOPMENT_TEAM: ""
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        CODE_SIGN_ENTITLEMENTS: GPhotosUltimate.entitlements
