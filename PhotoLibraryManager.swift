@@ -116,7 +116,6 @@ class PhotoLibraryManager: ObservableObject {
             PHImageManager.default().requestLivePhoto(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .default, options: options) { livePhoto, info in
                 guard !callbackFired else { return }
                 
-                // Note: isDegraded might be true, we want the high quality one. But since we use highQualityFormat, we only get called once.
                 let isDegraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
                 if isDegraded { return }
                 
@@ -134,14 +133,20 @@ class PhotoLibraryManager: ObservableObject {
                     return
                 }
                 
-                var videoData = Data()
-                PHAssetResourceManager.default().requestData(for: videoResource, options: nil) { chunk in
-                    videoData.append(chunk)
-                } completionHandler: { error in
+                let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("mov")
+                
+                PHAssetResourceManager.default().writeData(for: videoResource, toFile: tempURL, options: nil) { error in
+                    defer { try? FileManager.default.removeItem(at: tempURL) }
+                    
                     if let error = error {
                         continuation.resume(throwing: error)
                     } else {
-                        continuation.resume(returning: videoData)
+                        do {
+                            let videoData = try Data(contentsOf: tempURL)
+                            continuation.resume(returning: videoData)
+                        } catch {
+                            continuation.resume(throwing: error)
+                        }
                     }
                 }
             }
