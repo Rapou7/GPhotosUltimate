@@ -18,12 +18,10 @@ jobs:
 
       - name: Generate Xcode Project
         run: |
-          cd GPhotosUltimate
           xcodegen generate
 
       - name: Build iOS (No Code Sign)
         run: |
-          cd GPhotosUltimate
           xcodebuild -project GPhotosUltimate.xcodeproj \
             -scheme GPhotosUltimate \
             -configuration Release \
@@ -35,7 +33,6 @@ jobs:
 
       - name: Package IPA
         run: |
-          cd GPhotosUltimate
           mkdir -p Payload
           cp -r Build/GPhotosUltimate.xcarchive/Products/Applications/GPhotosUltimate.app Payload/
           zip -r GPhotosUltimate.ipa Payload
@@ -44,6 +41,6 @@ jobs:
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: GPhotosUltimate/GPhotosUltimate.ipa
+          file: GPhotosUltimate.ipa
           tag: v${{ github.event.inputs.version || '1.0.0' }}
           overwrite: true
